@@ -36,7 +36,11 @@ ROMDUMP_IHX := $(BUILD_DIR)/ROMDUMP.ihx
 ROMDUMP_APL := $(BUILD_DIR)/ROMDUMP.APL
 ROMDUMP_IMG := $(BUILD_DIR)/wp2410-ROMDUMP.img
 
-.PHONY: all apl img romdump clean
+TERM_IHX    := $(BUILD_DIR)/TERM.ihx
+TERM_APL    := $(BUILD_DIR)/TERM.APL
+TERM_IMG    := $(BUILD_DIR)/wp2410-TERM.img
+
+.PHONY: all apl img romdump term clean
 
 all: apl img
 
@@ -45,6 +49,8 @@ apl: $(APL)
 img: $(IMG)
 
 romdump: $(ROMDUMP_APL) $(ROMDUMP_IMG)
+
+term: $(TERM_APL) $(TERM_IMG)
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -74,6 +80,16 @@ $(ROMDUMP_APL): $(ROMDUMP_IHX) tools/ihx2apl.py
 
 $(ROMDUMP_IMG): $(ROMDUMP_APL) tools/mkfat720.py
 	$(PYTHON) tools/mkfat720.py $(ROMDUMP_APL) $@ ROMDUMP.APL
+
+# Z180 ASCI0/ASCI1 serial terminal (cooperative exit via crt0_coop.s)
+$(TERM_IHX): $(CRT0_COOP_OBJ) $(BUILD_DIR)/term.rel $(BUILD_DIR)/serial.rel $(BUILD_DIR)/video.rel $(BUILD_DIR)/font_brother.rel
+	$(SDCC) $(LDFLAGS) -o $@ $(CRT0_COOP_OBJ) $(BUILD_DIR)/term.rel $(BUILD_DIR)/serial.rel $(BUILD_DIR)/video.rel $(BUILD_DIR)/font_brother.rel
+
+$(TERM_APL): $(TERM_IHX) tools/ihx2apl.py
+	$(PYTHON) tools/ihx2apl.py $(TERM_IHX) $@
+
+$(TERM_IMG): $(TERM_APL) tools/mkfat720.py
+	$(PYTHON) tools/mkfat720.py $(TERM_APL) $@ TERM.APL
 
 clean:
 	rm -rf $(BUILD_DIR)

@@ -28,6 +28,18 @@ __sfr __at (0x7a) PORT_FDC_SR2;         /* bit 6 (0x40) = IRQ/completion */
 __sfr __at (0xb8) PORT_KB;              /* 9x8 keyboard matrix */
 __sfr __at (0xe0) PORT_ROM_BANK;        /* 0x06 = ROM 0x40000..0x5FFFF, 0x07 = 0x60000..0x7FFFF in phys 0x40000..0x5FFFF */
 
+/* Z180 internal ASCI0 / ASCI1 UARTs (phi = 6.144 MHz from 12.288 MHz XTAL) */
+__sfr __at (0x00) Z180_CNTLA0;
+__sfr __at (0x01) Z180_CNTLA1;
+__sfr __at (0x02) Z180_CNTLB0;
+__sfr __at (0x03) Z180_CNTLB1;
+__sfr __at (0x04) Z180_STAT0;
+__sfr __at (0x05) Z180_STAT1;
+__sfr __at (0x06) Z180_TDR0;
+__sfr __at (0x07) Z180_TDR1;
+__sfr __at (0x08) Z180_RDR0;
+__sfr __at (0x09) Z180_RDR1;
+
 /* Z180 internal DMA Channel 0 (memory-to-memory physical address copy) */
 __sfr __at (0x20) Z180_SAR0L;
 __sfr __at (0x21) Z180_SAR0H;
