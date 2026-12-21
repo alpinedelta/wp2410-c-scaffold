@@ -1,3 +1,5 @@
+<img width="1227" height="920" alt="image" src="https://github.com/user-attachments/assets/4d4b8bd2-6093-4abb-99a0-1267a37ebaab" />
+
 # Brother WP-2410 DS / WP-2450 DS Bare-Metal C Scaffold
 
 A standalone C + Z180 assembly starter kit for building native `.APL` applications for the **Brother WP-2410 DS** and **WP-2450 DS** word processors using [SDCC](https://sdcc.sourceforge.net/) — no CP/M required.
